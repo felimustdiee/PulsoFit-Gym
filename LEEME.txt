@@ -1,0 +1,20 @@
+PULSOFIT GYM - EVALUACION FINAL TRANSVERSAL (DSY1102)
+====================================================
+
+1. BASE DE DATOS (XAMPP + MySQL Workbench)
+   - Inicia el servicio MySQL en XAMPP.
+   - Abre MySQL Workbench y ejecuta el archivo: scripts/pulsofit_mysql.sql
+   - Se creará la base de datos 'pulsofit_db' con las tablas 'socios' y 'membresias' y datos de prueba.
+
+2. EJECUCION EN INTELLIJ IDEA
+   - Descomprime este ZIP y abre la carpeta 'PulsoFitGym' en IntelliJ IDEA (File -> Open -> selecciona pom.xml).
+   - Espera a que Maven descargue las dependencias de JavaFX y MySQL Connector.
+   - Ejecuta la clase: cl.duoc.pulsofit.Launcher (o usa el comando Maven: mvn javafx:run).
+
+3. ARQUITECTURA DEL PROYECTO
+   - cl.duoc.pulsofit.model      -> Entidades OOP (Membresia, MembresiaBasica, MembresiaPremium, MembresiaFamiliar, Socio, ConInvitados)
+   - cl.duoc.pulsofit.conexion   -> Gestión centralizada de conexión JDBC (ConexionBD)
+   - cl.duoc.pulsofit.dao        -> Contratos DAO e implementaciones MySQL con PreparedStatement
+   - cl.duoc.pulsofit.repository -> Capa Repository (PulsoFitRepository) que centraliza el acceso a datos
+   - cl.duoc.pulsofit.controller -> Controladores MVC (MainController y FormularioController)
+   - resources/.../view          -> Vistas FXML (main-view.fxml, formulario-view.fxml) y hoja de estilos (styles.css)
