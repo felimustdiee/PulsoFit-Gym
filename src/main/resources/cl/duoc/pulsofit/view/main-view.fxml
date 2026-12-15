@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.pulsofit.controller.MainController"
+      spacing="14" prefWidth="1120" prefHeight="650" styleClass="root-pane">
+    <padding>
+        <Insets top="20" right="22" bottom="20" left="22"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="header-bar">
+        <VBox spacing="2">
+            <Label text="PULSOFIT GYM" styleClass="app-title"/>
+            <Label text="Sistema de Gestión de Membresías y Socios" styleClass="app-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Nueva Membresía" onAction="#onNuevaMembresia" styleClass="btn-primary"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="toolbar-card">
+        <Label text="Buscar:" styleClass="field-label"/>
+        <TextField fx:id="txtBuscar" promptText="Buscar por código (ej: P-0123), nombre o RUT del socio..."
+                   prefWidth="380" styleClass="text-input"/>
+        <Button text="Limpiar" onAction="#onLimpiarBusqueda" styleClass="btn-secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Editar seleccionada" onAction="#onEditarMembresia" styleClass="btn-secondary"/>
+        <Button text="Eliminar seleccionada" onAction="#onEliminarMembresia" styleClass="btn-danger"/>
+    </HBox>
+
+    <TableView fx:id="tablaMembresias" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="105"/>
+            <TableColumn fx:id="colSede" text="Sede" prefWidth="90"/>
+            <TableColumn fx:id="colSocio" text="Socio (Nombre y RUT)" prefWidth="240"/>
+            <TableColumn fx:id="colFechaInicio" text="Fecha Inicio" prefWidth="105"/>
+            <TableColumn fx:id="colDuracion" text="Duración" prefWidth="95"/>
+            <TableColumn fx:id="colInvitados" text="Invitados" prefWidth="95"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="140"/>
+            <TableColumn fx:id="colCostoMensual" text="Costo Mensual" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="lblMensaje" text="Listo. Conectado a base de datos MySQL (pulsofit_db)."
+           maxWidth="Infinity" styleClass="mensaje-info"/>
+</VBox>
