@@ -1,3 +1,4 @@
+-- Script de creacion de base de datos PulsoFit Gym
 CREATE DATABASE IF NOT EXISTS pulsofit_db
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
